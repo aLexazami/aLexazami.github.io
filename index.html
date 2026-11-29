@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================================
+       CUSTOMIZE: Page Title & SEO Metadata
+       ========================================================================= -->
+  <title>LEX C</title>
+  <meta name="description" content="Personal portfolio of LEX C, an aspiring web developer sharing my learning journey, foundational tech stack, and live capstone project." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.9 CSS via jsDelivr CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons via jsDelivr CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Initial Theme Detection Script (Prevents Flash of Unstyled Content) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('color-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', theme);
+    })();
+  </script>
+
+  <!-- Minimal Custom CSS Variables & Enhancements for Brand Aesthetics -->
+  <style>
+    :root {
+      --brand-50: #fdf2f8;
+      --brand-100: #fce7f3;
+      --brand-400: #f472b6;
+      --brand-500: #ec4899;
+      --brand-600: #db2777;
+      --brand-700: #be185d;
+      --brand-900: #831843;
+      --bs-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--bs-font-sans-serif);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Light & Dark Surface Palette */
+    [data-bs-theme="light"] body {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    [data-bs-theme="dark"] body {
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+
+    /* Brand Primary Button */
+    .btn-brand {
+      background-color: var(--brand-600);
+      border-color: var(--brand-600);
+      color: #ffffff;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-brand:hover,
+    .btn-brand:focus {
+      background-color: var(--brand-700);
+      border-color: var(--brand-700);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28);
+    }
+
+    .btn-brand:active {
+      transform: scale(0.98);
+    }
+
+    /* Brand Text & Badges */
+    .text-brand {
+      color: var(--brand-600);
+    }
+
+    [data-bs-theme="dark"] .text-brand {
+      color: var(--brand-400);
+    }
+
+    .badge-brand {
+      background-color: var(--brand-50);
+      color: var(--brand-700);
+      border: 1px solid rgba(236, 72, 153, 0.22);
+    }
+
+    [data-bs-theme="dark"] .badge-brand {
+      background-color: rgba(131, 24, 67, 0.45);
+      color: #fbcfe8;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+    }
+
+    /* Frosted Sticky Navbar */
+    .navbar-glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-bs-theme="light"] .navbar-glass {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    [data-bs-theme="dark"] .navbar-glass {
+      background-color: rgba(2, 6, 23, 0.85);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+    }
+
+    /* Section Alternating Surfaces */
+    [data-bs-theme="light"] .surface-alt {
+      background-color: #ffffff;
+    }
+
+    [data-bs-theme="dark"] .surface-alt {
+      background-color: rgba(15, 23, 42, 0.45);
+    }
+
+    /* Hero Gradient & Glow */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -12rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56rem;
+      height: 28rem;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.18) 0%, rgba(251, 113, 133, 0.12) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .gradient-name {
+      background: linear-gradient(90deg, var(--brand-600), #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-bs-theme="dark"] .gradient-name {
+      background: linear-gradient(90deg, var(--brand-400), #fda4af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Pulsing Availability Dot */
+    .status-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background-color: #10b981;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    /* Profile Photo Offset Backdrop */
+    .profile-wrapper {
+      position: relative;
+      width: 17rem;
+      height: 17rem;
+    }
+
+    @media (min-width: 576px) {
+      .profile-wrapper {
+        width: 20rem;
+        height: 20rem;
+      }
+    }
+
+    .profile-backdrop {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, var(--brand-600), #fb7185);
+      transform: rotate(3.5deg);
+      opacity: 0.22;
+    }
+
+    .profile-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.5rem;
+    }
+
+    /* Project Cards & Hover Zoom */
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+    }
+
+    [data-bs-theme="dark"] .project-card:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-card .project-img {
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.04);
+    }
+
+    /* Vertical Timeline */
+    .timeline-list {
+      position: relative;
+      border-left: 2px solid var(--bs-border-color);
+      margin-left: 0.75rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: calc(-2rem - 9px);
+      top: 0.35rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      border: 3px solid var(--bs-body-bg);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       1. STICKY NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky-top navbar-glass">
+    <nav class="navbar navbar-expand-md py-2" aria-label="Main Navigation">
+      <div class="container">
+        
+        <!-- CUSTOMIZE: Brand Name (Text Only, No Logo Icon) -->
+        <a class="navbar-brand fw-bold fs-4 tracking-tight" href="#top">
+          LEX <span class="text-brand">C</span>
+        </a>
+
+        <!-- Right Controls: Theme Toggle & Mobile Toggler -->
+        <div class="d-flex align-items-center gap-2 order-md-3">
+          <!-- Dark / Light Mode Toggle Button -->
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn btn-outline-secondary border-0 rounded-3 p-2"
+            aria-label="Toggle Dark Mode"
+            title="Switch Color Theme"
+          >
+            <i id="theme-icon" class="bi bi-moon-stars-fill fs-5"></i>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            class="navbar-toggler border-0 rounded-3 p-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbarCollapse"
+            aria-controls="mainNavbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Collapsible Navigation Links -->
+        <div class="collapse navbar-collapse order-md-2" id="mainNavbarCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-3 fw-medium">
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Project</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================================
+         2. HERO SECTION
+         ========================================================================= -->
+    <section class="hero-section py-5 py-lg-6">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container position-relative py-4 py-md-5">
+        <div class="row">
+          <div class="col-lg-9 col-xl-8">
+            
+            <!-- CUSTOMIZE: Your Name & Headline -->
+            <h1 class="display-4 fw-bolder tracking-tight mb-3">
+              Hi, I’m <span class="gradient-name">LEX C</span>.
+            </h1>
+
+            <!-- CUSTOMIZE: Your Role / Title -->
+            <p class="h4 fw-semibold text-body-secondary mb-4">
+              Aspiring Software Developer
+            </p>
+
+            <!-- CUSTOMIZE: Short Humble Value Proposition -->
+            <p class="lead text-body-secondary mb-4" style="max-width: 40rem;">
+              I’m currently taking my first steps in the tech field and slowly learning the ropes of both frontend and backend web development. I enjoy building simple, clean websites and improving a little bit with every project I work on.
+            </p>
+
+            <!-- CUSTOMIZE: Call-to-Action (CTA) Buttons -->
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+              <a href="#projects" class="btn btn-brand btn-lg rounded-3 px-4 py-2.5 d-inline-flex align-items-center gap-2 fs-6">
+                <span>View My Project</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+              <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-3 px-4 py-2.5 fs-6 fw-semibold">
+                Get in Touch
+              </a>
+
+              <a 
+                href="./resume/Alex_Flores_ResumeATS.pdf"
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn btn-link text-decoration-none text-body-secondary fw-medium d-inline-flex align-items-center gap-2 px-2"
+              >
+                <i class="bi bi-download"></i>
+                <span>View Resume</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. ABOUT ME SECTION
+         ========================================================================= -->
+    <section id="about" class="py-5 border-top surface-alt">
+      <div class="container py-4">
+        <div class="row align-items-center g-5">
+          
+          <!-- Left Column: Profile Photo -->
+          <div class="col-lg-5 d-flex justify-content-center">
+            <div class="profile-wrapper">
+              <div class="profile-backdrop"></div>
+              <img
+                src="./assets/img/my-profile/me.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/334155/ffffff?text=LEX+C';"
+                alt="Portrait of LEX C"
+                class="profile-img border shadow"
+              />
+            </div>
+          </div>
+
+          <!-- Right Column: Biography & Highlights -->
+          <div class="col-lg-7">
+            <span class="text-uppercase fw-semibold small text-brand" style="letter-spacing: 0.08em;">About Me</span>
+            <h2 class="h1 fw-bold mt-2 mb-4">
+              Still learning, practicing every day, and excited to grow in tech.
+            </h2>
+
+            <!-- Humble Beginner Bio Paragraphs -->
+            <p class="text-body-secondary lh-lg mb-3">
+              Hello! I’m LEX C, a 4th-year Information Technology student at City College of Calamba, currently residing in Calamba, Laguna, Philippines, and expected to graduate in May 2027. Since I’m still new to the tech field without formal industry experience yet, I’m taking things step by step as I build a solid foundation in web development—practicing responsive layouts and connecting pages to databases.
+            </p>
+            <p class="text-body-secondary lh-lg mb-0">
+              So far, my proudest milestone is our capstone web project, which is currently live on its own domain. While I know I still have a lot to learn, I’m eager to grow, open to feedback, and actively looking for an early opportunity as an Entry-Level Software Developer where I can contribute and gain real-world experience.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SKILLS & TECHNOLOGIES SECTION
+         ========================================================================= -->
+    <section id="skills" class="py-5 border-top">
+      <div class="container py-4">
+        <div class="mb-5" style="max-width: 36rem;">
+          <span class="text-uppercase fw-semibold small text-brand" style="letter-spacing: 0.08em;">Tech Stack</span>
+          <h2 class="h1 fw-bold mt-2 mb-3">Skills &amp; Technologies</h2>
+          <p class="text-body-secondary mb-0">
+            The foundational tools and languages I currently know the basics of and use in my projects.
+          </p>
+        </div>
+
+        <!-- CUSTOMIZE: Skill Categories & Badges (Only Your Specified Tools) -->
+        <div class="row g-4">
+          
+          <!-- Category 1: Frontend -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="card h-100 rounded-4 border shadow-sm">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 badge-brand mb-3" style="width: 2.75rem; height: 2.75rem;">
+                  <i class="bi bi-window-desktop fs-5"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-3">Frontend Basics</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">HTML</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">CSS</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">Bootstrap</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">Tailwind CSS</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Backend & Database -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="card h-100 rounded-4 border shadow-sm">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 badge-brand mb-3" style="width: 2.75rem; height: 2.75rem;">
+                  <i class="bi bi-hdd-rack fs-5"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-3">Backend &amp; Database</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">PHP</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">MySQL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Version Control -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="card h-100 rounded-4 border shadow-sm">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 badge-brand mb-3" style="width: 2.75rem; height: 2.75rem;">
+                  <i class="bi bi-git fs-5"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-3">Version Control</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">Git</span>
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: AI Tools -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="card h-100 rounded-4 border shadow-sm">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 badge-brand mb-3" style="width: 2.75rem; height: 2.75rem;">
+                  <i class="bi bi-stars fs-5"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-3">AI Tools</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis fw-medium px-3 py-2">Gemini</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. FEATURED PROJECT (SINGLE LIVE CAPSTONE PROJECT)
+         ========================================================================= -->
+    <section id="projects" class="py-5 border-top surface-alt">
+      <div class="container py-4">
+        <div class="mb-5">
+          <span class="text-uppercase fw-semibold small text-brand" style="letter-spacing: 0.08em;">Portfolio</span>
+          <h2 class="h1 fw-bold mt-2 mb-0">Featured Project</h2>
+        </div>
+
+        <!-- Single Capstone Project Card -->
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <!-- CUSTOMIZE: Your Live Capstone Web Project Details -->
+            <article class="card rounded-4 border overflow-hidden shadow-sm project-card">
+              <div class="row g-0 align-items-center">
+                
+                <!-- Project Screenshot / Preview -->
+                <div class="col-md-6">
+                  <div class="ratio ratio-16x9 h-100 overflow-hidden bg-body-secondary">
+                    <img
+                      src="./assets/img/featured-projects/project1.png"
+                      onerror="this.onerror=null;this.src='https://placehold.co/800x500/334155/ffffff?text=Capstone+Preview';"
+                      alt="Calamba Women Center Portal Screenshot"
+                      class="object-fit-cover project-img"
+                    />
+                  </div>
+                </div>
+
+                <!-- Project Details -->
+                <div class="col-md-6">
+                  <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+                    <!-- CUSTOMIZE: Replace with your Capstone Project Title -->
+                    <h3 class="h4 fw-bold mb-2">Calamba Women Center Portal</h3>
+
+                    <!-- CUSTOMIZE: Replace with a short description of what your capstone app does -->
+                    <p class="small text-body-secondary lh-relaxed mb-3">
+                      A Smart Enrollment System with an AI Chatbot Assistant and Performance Analytics built for the Calamba Women Center. Working on this project helped me practice creating responsive interfaces, integrating AI assistance, and managing enrollment records and analytics with PHP and MySQL.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">HTML</span>
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">CSS</span>
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">Tailwind CSS</span>
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">JavaScript</span>
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">PHP</span>
+                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">MySQL</span>
+                    </div>
+
+                    <div class="mt-auto pt-3 border-top d-flex flex-wrap align-items-center gap-3">
+                      <!-- CUSTOMIZE: Live Capstone Domain URL -->
+                      <a href="https://cwcportal.com/" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-globe2"></i>
+                        <span>Visit Live Site</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. CONTACT SECTION (Social Links & One-Click Email Copy)
+         ========================================================================= -->
+    <section id="contact" class="py-5 border-top">
+      <div class="container py-4 text-center">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <span class="text-uppercase fw-semibold small text-brand" style="letter-spacing: 0.08em;">Contact</span>
+            <h2 class="h1 fw-bold mt-2 mb-3">Let’s Connect</h2>
+            <p class="lead text-body-secondary mb-4 mx-auto" style="max-width: 34rem;">
+              I’m always happy to connect, receive advice, or hear about entry-level opportunities and internships. Feel free to copy my email or reach out on social media.
+            </p>
+
+            <!-- Email Copy Card -->
+            <div class="d-inline-flex flex-column flex-sm-row align-items-center gap-3 p-2 ps-sm-4 rounded-4 border bg-body-tertiary shadow-sm mb-4">
+              <!-- CUSTOMIZE: Your Email Address -->
+              <span id="email-text" class="font-monospace fw-medium user-select-all px-2">
+                acflores.itech@gmail.com
+              </span>
+
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="btn btn-brand rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2"
+                >
+                  <i id="copy-icon" class="bi bi-clipboard"></i>
+                  <span id="copy-btn-label">Copy Email</span>
+                </button>
+
+                <!-- CUSTOMIZE: mailto link -->
+                <a
+                  href="mailto:acflores.itech@gmail.com"
+                  class="btn btn-outline-secondary rounded-3 px-3 py-2"
+                  aria-label="Send direct email"
+                  title="Open in Mail App"
+                >
+                  <i class="bi bi-envelope"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- CUSTOMIZE: Social Media Links -->
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 pt-2">
+              <a href="https://github.com/aLexazami/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-3 px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="bi bi-github fs-5"></i>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/alex-flores-318724411/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-3 px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="bi bi-linkedin fs-5"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       7. FOOTER
+       ========================================================================= -->
+  <footer class="py-4 border-top small text-body-secondary">
+    <div class="container text-center">
+      <!-- CUSTOMIZE: Copyright Name -->
+      <p class="mb-0">© <span id="current-year"></span> LEX C. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Toast Notification (Replaces alert() for Clipboard Feedback) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div
+      id="toast-notification"
+      class="toast align-items-center text-bg-dark border-0 rounded-3 shadow-lg"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          <span>Email address copied to clipboard!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.9 Bundle JS (Includes Popper for Navbar Collapse & Toasts) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+  <!-- =========================================================================
+       INTERACTIVE JAVASCRIPT (Theme Toggle, Auto-Close Mobile Menu, Email Copy)
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set Dynamic Copyright Year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Dark / Light Mode Toggle Logic using Bootstrap's native data-bs-theme
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      function syncThemeIcon() {
+        const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+        if (currentTheme === 'dark') {
+          themeIcon.classList.remove('bi-moon-stars-fill');
+          themeIcon.classList.add('bi-sun-fill');
+        } else {
+          themeIcon.classList.remove('bi-sun-fill');
+          themeIcon.classList.add('bi-moon-stars-fill');
+        }
+      }
+
+      syncThemeIcon();
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-bs-theme', nextTheme);
+        localStorage.setItem('color-theme', nextTheme);
+        syncThemeIcon();
+      });
+
+      // 3. Auto-close Bootstrap Mobile Navbar when a link is clicked
+      const navbarCollapseEl = document.getElementById('mainNavbarCollapse');
+      const navLinks = navbarCollapseEl.querySelectorAll('.nav-link');
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (navbarCollapseEl.classList.contains('show')) {
+            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl);
+            bsCollapse.hide();
+          }
+        });
+      });
+
+      // 4. Copy Email to Clipboard + Trigger Bootstrap Toast
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const emailTextEl = document.getElementById('email-text');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const copyIcon = document.getElementById('copy-icon');
+      const toastEl = document.getElementById('toast-notification');
+      const toastInstance = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2500 });
+      let labelResetTimeout;
+
+      function triggerCopyFeedback() {
+        copyBtnLabel.textContent = 'Copied!';
+        copyIcon.classList.remove('bi-clipboard');
+        copyIcon.classList.add('bi-check2');
+        toastInstance.show();
+
+        clearTimeout(labelResetTimeout);
+        labelResetTimeout = setTimeout(() => {
+          copyBtnLabel.textContent = 'Copy Email';
+          copyIcon.classList.remove('bi-check2');
+          copyIcon.classList.add('bi-clipboard');
+        }, 2500);
+      }
+
+      copyEmailBtn.addEventListener('click', () => {
+        const email = emailTextEl.textContent.trim();
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          triggerCopyFeedback();
+        } catch (err) {
+          console.error('Failed to copy email:', err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
