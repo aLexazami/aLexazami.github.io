@@ -506,71 +506,9 @@
     </section>
 
     <!-- =========================================================================
-         5. FEATURED PROJECT (SINGLE LIVE CAPSTONE PROJECT)
+         5. FEATURED PROJECT (Loaded dynamically from projects.html)
          ========================================================================= -->
-    <section id="projects" class="py-5 border-top surface-alt">
-      <div class="container py-4">
-        <div class="mb-5">
-          <span class="text-uppercase fw-semibold small text-brand" style="letter-spacing: 0.08em;">Portfolio</span>
-          <h2 class="h1 fw-bold mt-2 mb-0">Featured Project</h2>
-        </div>
-
-        <!-- Single Capstone Project Card -->
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <!-- CUSTOMIZE: Your Live Capstone Web Project Details -->
-            <article class="card rounded-4 border overflow-hidden shadow-sm project-card">
-              <div class="row g-0 align-items-center">
-                
-                <!-- Project Screenshot / Preview -->
-                <div class="col-md-6">
-                  <div class="ratio ratio-16x9 h-100 overflow-hidden bg-body-secondary">
-                    <img
-                      src="./assets/img/featured-projects/project1.png"
-                      onerror="this.onerror=null;this.src='https://placehold.co/800x500/334155/ffffff?text=Capstone+Preview';"
-                      alt="Calamba Women Center Portal Screenshot"
-                      class="object-fit-cover project-img"
-                    />
-                  </div>
-                </div>
-
-                <!-- Project Details -->
-                <div class="col-md-6">
-                  <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
-                    <!-- CUSTOMIZE: Replace with your Capstone Project Title -->
-                    <h3 class="h4 fw-bold mb-2">Calamba Women Center Portal</h3>
-
-                    <!-- CUSTOMIZE: Replace with a short description of what your capstone app does -->
-                    <p class="small text-body-secondary lh-relaxed mb-3">
-                      A Smart Enrollment System with an AI Chatbot Assistant and Performance Analytics built for the Calamba Women Center. Working on this project helped me practice creating responsive interfaces, integrating AI assistance, and managing enrollment records and analytics with PHP and MySQL.
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">HTML</span>
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">CSS</span>
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">Tailwind CSS</span>
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">JavaScript</span>
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">PHP</span>
-                      <span class="badge rounded-2 badge-brand fw-medium px-2.5 py-1">MySQL</span>
-                    </div>
-
-                    <div class="mt-auto pt-3 border-top d-flex flex-wrap align-items-center gap-3">
-                      <!-- CUSTOMIZE: Live Capstone Domain URL -->
-                      <a href="https://cwcportal.com/" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2">
-                        <i class="bi bi-globe2"></i>
-                        <span>Live</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </article>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    <div id="projects-placeholder"></div>
 
     <!-- =========================================================================
          6. CONTACT SECTION (Social Links & One-Click Email Copy)
@@ -667,11 +605,28 @@
   <!-- Bootstrap 5.3.9 Bundle JS (Includes Popper for Navbar Collapse & Toasts) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 
-  <!-- =========================================================================
-       INTERACTIVE JAVASCRIPT (Theme Toggle, Auto-Close Mobile Menu, Email Copy)
+<!-- =========================================================================
+       INTERACTIVE JAVASCRIPT (Partial Loader, Theme Toggle, Mobile Menu, Email Copy)
        ========================================================================= -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    async function loadPartial(elementId, filePath) {
+      try {
+        const response = await fetch(filePath);
+        if (response.ok) {
+          const targetEl = document.getElementById(elementId);
+          if (targetEl) {
+            targetEl.innerHTML = await response.text();
+          }
+        }
+      } catch (err) {
+        console.error(`Failed to load ${filePath}:`, err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 0. Load Featured Project section from projects.html
+      await loadPartial('projects-placeholder', './projects.html');
+
       // 1. Set Dynamic Copyright Year
       const yearEl = document.getElementById('current-year');
       if (yearEl) {
